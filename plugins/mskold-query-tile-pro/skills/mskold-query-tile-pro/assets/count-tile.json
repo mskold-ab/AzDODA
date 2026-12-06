@@ -1,0 +1,48 @@
+{
+  "size": {
+    "rowSpan": 1,
+    "columnSpan": 3
+  },
+  "isEnabled": true,
+  "contributionId": "mskold.mskold-Query-Tile-PRO.QueryTilePROWidget",
+  "configurationContributionId": "mskold.mskold-Query-Tile-PRO.QueryTilePROWidget-Configuration",
+  "settingsVersion": {
+    "major": 1,
+    "minor": 0,
+    "patch": 0
+  },
+  "settings": {
+    "foregroundColor": "white",
+    "backgroundColor": "green",
+    "querySetting": {
+      "filter": "All",
+      "aggregation": "Count",
+      "field": null,
+      "expression": ""
+    },
+    "dataSets": [
+      {
+        "name": "a",
+        "querySetting": {
+          "filter": "All",
+          "aggregation": "Count",
+          "field": null,
+          "expression": ""
+        },
+        "expanded": false
+      }
+    ],
+    "advancedMode": false,
+    "formatRules": [],
+    "displayType": "",
+    "chartType": "",
+    "chartShowEmptyValues": false,
+    "chartFilter": "[NotSet]; ",
+    "chartColors": {
+      "[NotSet]": "#009CCC"
+    },
+    "chartInterval": "",
+    "chartIntervalCnt": "",
+    "useNewCalc": true
+  }
+}

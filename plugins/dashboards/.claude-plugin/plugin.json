@@ -1,0 +1,5 @@
+{
+  "name": "dashboards",
+  "version": "0.1.0",
+  "description": "Inspect Azure DevOps dashboards, copy widgets, create shared queries, and look up work items."
+}

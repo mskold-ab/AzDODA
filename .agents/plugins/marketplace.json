@@ -1,0 +1,32 @@
+{
+  "name": "azdoda",
+  "interface": {
+    "displayName": "AzDODA"
+  },
+  "plugins": [
+    {
+      "name": "dashboards",
+      "source": {
+        "source": "local",
+        "path": "./plugins/dashboards"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "mskold-query-tile-pro",
+      "source": {
+        "source": "local",
+        "path": "./plugins/mskold-query-tile-pro"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}
