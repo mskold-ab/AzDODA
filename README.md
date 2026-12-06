@@ -15,8 +15,6 @@ Install the [`Azure CLI`](https://learn.microsoft.com/cli/azure/install-azure-cl
 
 Register the AzDODA marketplace from `mskold-ab/AzDODA` on GitHub once in each client, then install the plugin you want.
 
-If Codex reports `terminal prompts disabled` while cloning over HTTPS, and your GitHub SSH key has access to the repository, register the marketplace with `codex plugin marketplace add ssh://git@github.com/mskold-ab/AzDODA.git`. [Codex marketplace registration](https://developers.openai.com/plugins/build/plugins#add-a-marketplace-from-the-cli)
-
 ### Dashboard skills
 
 | Client | Register marketplace | Install plugin |
@@ -54,3 +52,7 @@ Start a new session and ask the assistant to list dashboards for an organization
 Use `mskold-query-tile-pro@azdoda` when updating Query Tile Pro. If you installed AzDODA from a managed workspace marketplace, updates follow your workspace's settings.
 
 See [AGENTS.md](AGENTS.md) for development and release instructions.
+
+## Troubleshooting
+
+If Codex reports `terminal prompts disabled` while cloning over HTTPS, and your GitHub SSH key has access to the repository, register the marketplace with `codex plugin marketplace add ssh://git@github.com/mskold-ab/AzDODA.git`. [Codex marketplace registration](https://developers.openai.com/plugins/build/plugins#add-a-marketplace-from-the-cli)
