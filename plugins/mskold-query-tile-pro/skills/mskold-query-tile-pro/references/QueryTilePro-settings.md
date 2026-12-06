@@ -35,10 +35,13 @@ Preserve the saved format and unrelated fields for targeted edits.
 
 ## Key capabilities
 
-- Aggregate Azure DevOps work-item queries using counts, lead or cycle time, and field-based calculations, with filters for all, top-level, or child work items.
+- Aggregate Azure DevOps work-item queries using counts, sums and other aggregations, on fields or expressions, with filters for all, top-level, or child work items.
+- Expression follow javascript syntax with support for macros and functions defined in QueryTilePro-macros.md
 - Combine multiple query datasets with result expressions, per-work-item expressions, macros, and global functions.
-- Present results as text or value tiles, charts, Plan & Progress views, or matrices.
-- Customize tile appearance with colors, conditional formatting, chart categories and series, and reusable global style sets.
+- Present results as combinations of text or value tiles, charts, Plan & Progress views, or matrices.
+- Chart types supported (Pie, Pie (%), Bar, Column, StackedBar, StackedColumn, ClusteredBar, ClusteredColumn, Line, Scatter)
+- Customize tile appearance with colors, conditional formatting
+- Share settings queries and expressions as globaly defined Stylesets, DataSources and functions) 
 - Track trends against fixed values or other datasets, and organize tiles with global groups.
 
 ## Top-level fields (`IWidgetCustomSettings`)
