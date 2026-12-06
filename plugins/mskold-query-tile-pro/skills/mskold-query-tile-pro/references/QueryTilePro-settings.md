@@ -2,7 +2,7 @@
 
 Persisted configuration of the **Query Tile PRO** dashboard widget, as implemented by the React widget and config page.
 
-Sources: `src/react/Common/ISettings.ts` (`IWidgetCustomSettings` and related types), `src/react/QueryTile/config/configTypes.ts` (`defaultQueryTileSettings`, `updateConfig`, `serializeSettings`), `src/react/QueryTile/tile/types.ts` (`parseQueryTileSettings`), `src/react/QueryTile/tile/lib/tileFormatting.ts`.
+Sources: `src/react/Common/ISettings.ts` (`IWidgetCustomSettings` and related types), `src/react/QueryTile/config/configTypes.ts` (`defaultQueryTileSettings`, `updateConfig`, `serializeSettings`), `src/react/QueryTile/tile/types.ts` (`parseQueryTileSettings`), `src/react/QueryTile/tile/lib/tileFormatting.ts` (`tileFormatting`).
 
 ## Storage
 
@@ -19,7 +19,7 @@ Cross-widget settings (style sets, groups, functions, data sources, templates) a
 - Missing `useNewCalc` → `true`.
 - Documents without `formatVersion: 2`: datasets come from `dataSets` when `advancedMode` is true; otherwise from a root `querySetting` as a single dataset `Query1` (only if it has a query id; a missing `querySetting` is first built from root `query`, `filter`, `aggregation`, `field`, `expression`).
 - `resultExpression` for such documents comes from `advancedExpression` (only when `advancedMode`); if empty and datasets exist it becomes `ds0`.
-- Old `groupId` (≠ `"---"`) → `groupSettings` with `showHeader: false`, header style `#FFFFFF` on `#000000`; `groupId` set to `null`.
+- Old `groupId` (≠ "---") → `groupSettings` with `showHeader: false`, header style `#FFFFFF` on `#000000`; `groupId` set to `null`.
 - Flat chart fields (`chartType`, `chartField`, `chartShowEmptyValues`, `chartColors`, `chartInterval`, `chartIntervalCnt`, `chartFilter`, `chartExcludedCategories`, `chartShowDataLabels`) → `chartSettings.{type, field, showEmptyValues, colors, interval, intervalCount, filter, excludedCategories, showDataLabels}`. Nested values win per field.
 - `matrixSettings`, `planSettings` and `planSettings.progressSettings` are shallow-merged over the defaults; unspecified keys get default values.
 - `querySetting`, `advancedMode`, `advancedExpression` and the flat chart fields are removed from the in-memory settings.
@@ -32,6 +32,14 @@ Cross-widget settings (style sets, groups, functions, data sources, templates) a
 - **v2 tile.** Edit the selected entry in `dataSets`. When changing the first dataset's query, also update the existing root `querySetting.query` mirror if present. Treat derived fields as projections of the v2 settings. If a change requires regenerating compatibility fields such as `advancedExpression`, use the widget configuration UI to save the change.
 
 Preserve the saved format and unrelated fields for targeted edits.
+
+## Key capabilities
+
+- Aggregate Azure DevOps work-item queries using counts, lead or cycle time, and field-based calculations, with filters for all, top-level, or child work items.
+- Combine multiple query datasets with result expressions, per-work-item expressions, macros, and global functions.
+- Present results as text or value tiles, charts, Plan & Progress views, or matrices.
+- Customize tile appearance with colors, conditional formatting, chart categories and series, and reusable global style sets.
+- Track trends against fixed values or other datasets, and organize tiles with global groups.
 
 ## Top-level fields (`IWidgetCustomSettings`)
 
