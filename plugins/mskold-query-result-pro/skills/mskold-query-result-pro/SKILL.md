@@ -5,11 +5,11 @@ description: Inspect, add, or reconfigure mskold Query Result Pro widgets on Azu
 
 # Query Result Pro
 
-Use Query Result to display query results with progress indicators, rollups, and styling rather than a single aggregated tile value. The [product features page](https://www.mskold.com/products/QueryTilePro/features/) describes this widget within Query Tile Pro. It currently leaves the Query Result Free/Paid tier undecided; do not promise a particular license tier or assume all Query Tile features apply to Query Result.
+Use Query Result to display query results with progress indicators, rollups, and styling rather than a single aggregated tile value. The [product features page](https://www.mskold.com/products/QueryTilePro/features/) describes this widget within Query Tile Pro.
 
 ## Prerequisites and target lookup
 
-Use the Azure CLI with the `azure-devops` extension, authenticated access to the target organization, and `jq` for local payload editing. Authenticate privately with `az devops login --organization "$ORG"` if needed; never put a PAT in a command or payload.
+Use the Azure CLI with the `azure-devops` extension, authenticated access to the target organization, and `jq` for local payload editing. Authenticate privately with `az devops login --organization "$ORG"`; never put a PAT in a command or payload.
 
 Resolve the organization URL (`ORG`), project (`PROJECT`), owning team (`TEAM`), and dashboard ID (`DASHBOARD`). To find the team and dashboard:
 
@@ -20,7 +20,7 @@ az devops invoke --organization "$ORG" --area dashboard --resource dashboards \
   --api-version 7.1-preview --output json
 ```
 
-For a project dashboard, omit the team route parameter from all dashboard and widget calls. Resolve ambiguous names with the user before writing.
+For a project dashboard, omit the team route parameter from all dashboard and widget calls. Use the resolved project, team, and dashboard IDs for all subsequent operations.
 
 Query Result is supplied by the Query Tile Pro Azure DevOps extension, not a separate Query Result extension. Check for publisher `mskold`, extension ID `mskold-Query-Tile-PRO`, and verify it is enabled:
 
@@ -28,7 +28,7 @@ Query Result is supplied by the Query Tile Pro Azure DevOps extension, not a sep
 az devops extension list --organization "$ORG" --include-disabled true --output json
 ```
 
-If the lookup fails or the extension is missing or disabled, report that and ask the user to verify it in organization settings.
+Confirm the extension is installed and enabled before creating or editing widgets.
 
 ## Inspect a Query Result widget
 
@@ -40,9 +40,9 @@ az devops invoke --organization "$ORG" --area dashboard --resource widgets \
   --api-version 7.1-preview --output json
 ```
 
-Identify Query Result by its installed extension contribution, not its editable display name. Verify the contribution against a known Query Result widget configured through the dashboard UI. Do not use the Query Tile contribution `mskold.mskold-Query-Tile-PRO.QueryTilePROWidget` or the built-in Query Results contribution, and do not guess a Query Result contribution ID by renaming the Query Tile ID.
+Identify Query Result by its installed extension contribution, not its editable display name. Read the contribution ID from a Query Result widget configured through the dashboard UI. Distinguish it from the Query Tile contribution `mskold.mskold-Query-Tile-PRO.QueryTilePROWidget` and the built-in Query Results contribution.
 
-Set `WIDGET` to the verified widget ID and `CURRENT_WIDGET` to an absolute path in a temporary directory:
+Set `WIDGET` to the Query Result widget ID and `CURRENT_WIDGET` to an absolute path in a temporary directory:
 
 ```bash
 az devops invoke --organization "$ORG" --area dashboard --resource widgets \
@@ -67,9 +67,9 @@ Retain the API-returned ID, name, and full path. Verify that the intended viewer
 
 ## Add a result widget
 
-Start from an existing, configured Query Result widget from the installed extension version. If none is available, ask the user to add and configure Query Result once through the dashboard widget catalog, then read it back. The features page does not publish a settings schema, so do not fabricate defaults, progress formulas, rollup fields, or contribution IDs.
+Add and configure Query Result through the dashboard widget catalog, then read the widget back to use its settings as the template. Use the contribution ID and settings fields from that configured widget.
 
-Read the destination widgets and choose a free position that fits the source widget's size. With the verified source saved in `CURRENT_WIDGET`, set `TITLE`, `ROW`, `COLUMN`, and `WIDGET_BODY` (a new absolute temporary file path). Build an allowlisted create body, keeping settings as a JSON string and excluding the source widget's ID and concurrency metadata:
+Read the destination widgets and choose an available position that fits the source widget's size. With the configured source saved in `CURRENT_WIDGET`, set `TITLE`, `ROW`, `COLUMN`, and `WIDGET_BODY` (a new absolute temporary file path). Build an allowlisted create body, keeping settings as a JSON string and excluding the source widget's ID and concurrency metadata:
 
 ```bash
 jq --arg title "$TITLE" --argjson row "$ROW" --argjson column "$COLUMN" '
@@ -79,7 +79,7 @@ jq --arg title "$TITLE" --argjson row "$ROW" --argjson column "$COLUMN" '
 ' "$CURRENT_WIDGET" > "$WIDGET_BODY"
 ```
 
-Before creating, inspect the decoded settings for source query, project, title, and shared configuration references. Update them only using the observed Query Result schema and the destination query values. Preserve unrelated fields and keep any duplicate query references in sync. If the schema is unclear, use the widget configuration UI and read it back instead of guessing.
+Before creating, inspect the decoded settings for source query, project, title, and shared configuration references. Update them using the fields from the configured Query Result widget and the destination query values. Preserve unrelated fields and keep any duplicate query references in sync.
 
 Create on the intended destination dashboard:
 
@@ -89,7 +89,7 @@ az devops invoke --organization "$ORG" --area dashboard --resource widgets \
   --api-version 7.1-preview --http-method POST --in-file "$WIDGET_BODY" --output json
 ```
 
-Read back the created widget and verify its contribution, ID, position, size, and decoded query references. If the result is unclear, list widgets before retrying to avoid duplicates.
+Read back the created widget and verify its contribution, ID, position, size, and decoded query references. List dashboard widgets before submitting any additional create request to avoid duplicates.
 
 ## Edit queries, progress, rollups, or styling
 
