@@ -51,7 +51,7 @@ az devops invoke --organization "$ORG" --area dashboard --resource widgets \
 jq '.settings | fromjson' "$CURRENT_WIDGET"
 ```
 
-The outer `settings` property is a JSON string. Preserve the observed Query Result settings format; the Query Tile count-tile payload and its settings reference are not Query Result templates.
+The outer `settings` property is a JSON string. Query Result stores its configuration in `customSettings.data`, also as a JSON string. Use the [Query Result settings reference](references/QueryResultPro-settings.md) for its fields, column types, sorting, formatting, expressions, and compatibility behavior. The Query Tile count-tile payload and its settings reference are not Query Result templates.
 
 ## Resolve the saved query
 
@@ -93,7 +93,7 @@ Read back the created widget and verify its contribution, ID, position, size, an
 
 ## Edit queries, progress, rollups, or styling
 
-Read the current widget and verify its contribution before editing. Ask which query results, progress measure, rollup, or styling should change. Use settings observed in this widget or a UI-configured example from the same extension version. Preserve columns, expressions, shared references, and other settings outside the request. Do not change a shared query or global style to satisfy a widget-only request without confirmation.
+Read the current widget and verify its contribution before editing. Ask which query results, progress measure, rollup, or styling should change. Use the [Query Result settings reference](references/QueryResultPro-settings.md) and settings observed in this widget or a UI-configured example from the same extension version. Preserve columns, expressions, shared references, and other settings outside the request. Do not change a shared query or global style to satisfy a widget-only request without confirmation.
 
 Save the full edited, decoded settings object as `EDITED_SETTINGS` in a temporary directory. Re-encode it and retain the current widget's `eTag` when returned:
 
