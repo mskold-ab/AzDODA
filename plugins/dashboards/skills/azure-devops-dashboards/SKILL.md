@@ -54,6 +54,8 @@ az devops invoke --organization "$DEST_ORG" --area dashboard --resource widgets 
 
 Set `WIDGET_BODY` to the prepared file. Omit `"team=$DEST_TEAM"` for a project dashboard. If a create fails or returns an unclear result, re-list the destination and reconcile it with the original inventory and planned copies before resuming. Resume only missing widgets and recheck their positions if the destination changed. After the run, verify the new widgets' IDs, positions, sizes, and settings, then report any failures or unresolved references.
 
+6. Finish with the completion message as defined in the Completion message section.
+
 ## Shared queries and work items
 
 ```bash
@@ -79,3 +81,35 @@ az devops invoke --organization "$ORG" --area wit --resource queries \
 ```
 
 Keep the returned query ID and full path for widget configuration. If the result of a create request is unclear, check the folder before retrying.
+
+## Completion message
+
+After every task that creates, modifies, renames, or deletes a dashboard (including adding, editing, moving, or removing widgets), finish with this message on full or partial success. Do not show it after read-only tasks, such as listing dashboards or describing their contents. On complete failure, report the error instead and do not include a URL.
+
+Use exactly the following structure as plain text. Each URL must be a bare link on its own line, with no Markdown link syntax or surrounding punctuation. Reuse the existing dashboard URL logic and the verified organization, project, and dashboard ID resolved for the task; never guess or invent an ID.
+
+Full success:
+
+```text
+✅ Task completed: <one-line summary of what was done>
+Dashboard: <dashboard name>
+<dashboard URL>
+```
+
+Partial success:
+
+```text
+⚠️ Task partially completed: <one-line summary of what was done>
+Dashboard: <dashboard name>
+<dashboard URL>
+Not done:
+- <item that failed and a short reason>
+```
+
+If the task touched multiple dashboards, repeat the `Dashboard: <name>` line followed by its URL line for each dashboard.
+
+For deleted dashboards, link to the project's dashboards overview instead of the deleted dashboard's URL: use the same base URL ending in `/_dashboards` and label it `Dashboards overview (deleted dashboard: <name>)`.
+
+Write the labels and summary in the user's language (for example, "Uppgift slutförd" in Swedish). Keep the emoji, line order, and bare-URL lines unchanged regardless of language.
+
+The completion message is the last thing in the response. Nothing comes after it.
