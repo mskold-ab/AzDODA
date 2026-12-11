@@ -156,6 +156,8 @@ Separate extension-data document `settings` (id `42`, `IGlobalSettings`): `style
 
 ## Example (v2, as loaded)
 
+This illustrates combining two datasets. For a percentage of one population that can be expressed per work item, prefer the single-query Average pattern in [Add a percentage tile](../SKILL.md#add-a-percentage-tile).
+
 ```json
 {
   "formatVersion": 2,

@@ -52,8 +52,29 @@ az devops invoke --organization "$ORG" --area dashboard --resource widgets \
 
 Read back the created widget and check its ID, grid position, and query. If the create result is unclear, list the widgets before retrying.
 
+## Add a percentage tile
+
+When the requested percentage is the share of items in one population satisfying a condition, prefer One Query over dividing counts from multiple queries. Use a query containing the entire denominator population, not just the matching items. Select `Average` of a per-work-item expression that returns 1 for a match and 0 otherwise, and use a percentage result format. Reserve multiple queries for calculations that actually require different populations or cannot be expressed per item.
+
+For example, for the percentage of resolved bugs, resolve a saved query containing all relevant bugs, including both resolved and unresolved bugs, with `System.State` available in its columns. Generate the count payload above, then set `PERCENT_BODY` to a different temporary file and run:
+
+```bash
+jq '.settings |= (fromjson
+  | .resultFormat = "P0"
+  | .querySetting.aggregation = "Average"
+  | .querySetting.field = "<<Expression>>"
+  | .querySetting.expression = "@System.State == \"Resolved\" ? 1 : 0"
+  | .dataSets[0].querySetting = .querySetting
+  | tojson)' "$WIDGET_BODY" > "$PERCENT_BODY"
+WIDGET_BODY=$PERCENT_BODY
+```
+
+Post and read back this payload as above. It remains a single dataset with `advancedMode: false`; `P0` formats the average fraction as a percentage (for example, 1 resolved bug out of 4 displays as 25%). Do not multiply by 100 as well. If the query returns no items, the percentage has no denominator; do not interpret an empty result as a measured 0%.
+
 ## Edit an existing tile
 
 Read the current widget and verify its contribution ID. Decode its settings, edit only the requested fields, and preserve the other settings. Use the [settings reference](references/QueryTilePro-settings.md) to identify the saved format, choose the correct fields, and keep any legacy compatibility fields in sync. Use the [macros reference](references/QueryTilePro-macros.md) when writing a dataset expression, result expression, or formatting rule.
+
+For a percentage of one population, use the same single-query Average pattern above when editing a tile. Keep the first dataset and any root `querySetting` mirror consistent; if converting a multi-dataset tile, ensure its result expression and compatibility fields also represent the single dataset.
 
 Encode the full edited settings object back to a JSON string and prepare a partial widget body with that `settings` property. Include the current widget's `eTag` if returned. Send it using `--http-method PATCH --in-file "$WIDGET_BODY"` on the single-widget route above. If the widget has changed since it was read, fetch its latest settings and reconcile before retrying. Re-read the widget and verify the requested fields. [Azure DevOps widget update API](https://learn.microsoft.com/en-us/rest/api/azure/devops/dashboard/widgets/update-widget?view=azure-devops-rest-7.1)
